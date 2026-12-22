@@ -93,6 +93,10 @@ Sources/NOVAWidget/           Widget iOS
 
 Le build vengono pubblicate come release versionate. Le vecchie release vengono conservate, non sostituite dal file di una nuova versione.
 
+### Verifica contratto backend
+
+Dalla radice del repository, esegui `python3 Scripts/check_backend_contract.py`. Il controllo distingue i campi rifiutati dal backend (uscita 1) da un endpoint irraggiungibile o una risposta non valida (uscita 2). Non richiede credenziali.
+
 ### Verifica sincronizzazione foto
 
 Il ripristino del profilo attende il backup account prima di confrontare la foto locale con quella condivisa agli amici. I due caricamenti non partono più in parallelo; le copie in conflitto restano da scegliere, senza sovrascritture automatiche. Se il profilo sul server non contiene una foto, la nuova versione può sincronizzare la foto già conservata sul telefono del proprietario. Non ricostruisce immagini assenti e non copia foto da altri account.
