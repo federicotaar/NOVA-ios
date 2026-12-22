@@ -39,6 +39,15 @@ def editor_put_keys(core: str) -> list[str]:
     return sorted(keys)
 
 
+def contract_fields(payload: object, key: str) -> set[str]:
+    if not isinstance(payload, dict) or payload.get("ok") is not True:
+        raise ValueError("expected a contract object with ok=true")
+    values = payload.get(key)
+    if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+        raise ValueError(f"{key}: expected a list of field names")
+    return set(values)
+
+
 def main() -> int:
     backup_src = open(BACKUP_SWIFT, encoding="utf-8").read()
     core_src = open(CORE_SWIFT, encoding="utf-8").read()
@@ -49,11 +58,15 @@ def main() -> int:
     snapshot_keys = sorted(set(client_backup) | {"prof"})  # snapshot() adds prof
 
     req = urllib.request.Request(CONTRACT_URL, headers={"User-Agent": "nova-contract-check/1.0 (GitHub Actions)"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        contract = json.loads(r.read().decode())
-    server_backup = set(contract["backup_fields"])
-    server_profile = set(contract["profile_fields"])
-    server_put = set(contract["profile_put_fields"])
+    try:
+        with urllib.request.urlopen(req, timeout=20) as response:
+            contract = json.load(response)
+        server_backup = contract_fields(contract, "backup_fields")
+        server_profile = contract_fields(contract, "profile_fields")
+        server_put = contract_fields(contract, "profile_put_fields")
+    except (OSError, ValueError) as exc:
+        print(f"CONTRACT UNAVAILABLE - could not read {CONTRACT_URL}: {exc}", file=sys.stderr)
+        return 2
 
     failures = []
     for label, client_keys, server_keys in (
