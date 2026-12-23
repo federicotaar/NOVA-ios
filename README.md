@@ -34,7 +34,7 @@ Screenshot reali di una build di sviluppo nel simulatore iOS, con dati e messagg
 | --- | --- |
 | **Dashboard** | Compiti manuali, calendario, prossime verifiche, batteria e meteo su richiesta. |
 | **Scuola** | Collegamento a ClasseViva per importare dati del registro, voti e orario modificabile. |
-| **Assistente** | Chat AI tramite Groq con la propria chiave, lettura della foto dell'orario e permessi per le azioni. |
+| **Assistente** | Chat AI con provider a scelta e chiave personale; lettura della foto dell'orario con i provider compatibili e permessi per le azioni. |
 | **Persone** | Account NOVA, username, profili, richieste di amicizia, messaggi e gruppi. |
 | **Mappa amici** | Condivisione della posizione facoltativa e modalità Fantasma. Nessuna condivisione da attivare per usare il resto dell'app. |
 | **Widget** | Orario, lezioni, fine scuola e calendario. La disponibilità dei dati dipende dalla firma e dall'accesso all'App Group. |
@@ -79,7 +79,7 @@ La firma gratuita ha limiti di durata e di App ID. I widget possono richiedere u
 
 - iOS decide quando concedere attività in background. Non c'è una promessa di controllo continuo del registro o di aggiornamenti istantanei ad app chiusa.
 - Promemoria e notifiche dipendono dai permessi e dalla configurazione del dispositivo. L'integrazione ntfy richiede l'app ntfy e l'iscrizione al proprio codice.
-- L'assistente richiede una chiave Groq e una connessione. Le risposte AI possono sbagliare: controlla i dati importanti prima di usarli.
+- Dalla versione 2026.11.28.2, in **Impostazioni > Servizi > Assistente AI**, scegli Groq, Gemini, OpenAI, Anthropic o Ollama Cloud. Inserisci la chiave del provider scelto e tocca **Verifica e salva chiave**. Serve una connessione; Ollama Cloud non supporta la ricerca web o la lettura delle immagini in NOVA. Le risposte AI possono sbagliare: controlla i dati importanti prima di usarli.
 - Le immagini del simulatore non sostituiscono una verifica sul telefono. Le release di prova possono avere difetti aperti.
 
 ## Struttura
