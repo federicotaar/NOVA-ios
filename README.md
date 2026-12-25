@@ -55,7 +55,7 @@ Screenshot reali di una build di sviluppo nel simulatore iOS, con dati e messagg
 | ✅ **Completato** | Foto, vocali e notifiche | Controlli automatici su simulatore per riproduzione, chat e avvisi. |
 | ✅ **Completato** | Consegna delle correzioni | Correzioni pubblicate nelle release versionate fino alla 2026.11.9.1. |
 
-Il progetto è considerato finito: resta aperto solo alle segnalazioni di bug, dall'app (scuoti il telefono) o dai canali di supporto. Le verifiche automatiche girano su simulatore con dati sintetici e non sostituiscono la conferma su ogni dispositivo.
+Il progetto è considerato finito: resta aperto solo alle segnalazioni di bug, dall'app (scuoti il telefono) o dai canali di supporto. Le istruzioni sono in [SUPPORT.md](SUPPORT.md). Le verifiche automatiche girano su simulatore con dati sintetici e non sostituiscono la conferma su ogni dispositivo.
 
 ## Installazione
 
